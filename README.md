@@ -127,15 +127,19 @@ published as the `tdlib-<commit>` prerelease; the `:tdlib` module downloads it a
 
 ## Install
 
-Every push builds a **release APK** (R8-shrunk, about 21 MB instead of 34 MB) with GitHub Actions. Every push to `main` also publishes a
+Every push to `main` and every pull request builds a **release APK** (R8-shrunk, about 21 MB instead of 34 MB) with GitHub Actions. Every push to `main` also publishes a
 **GitHub Release** (tag `v<versionName>`) with the APK attached — grab it from *Releases*, or point
-[Obtainium](https://github.com/ImranR98/Obtainium) at this repo for auto-updates. Other branches: Actions → the run →
+[Obtainium](https://github.com/ImranR98/Obtainium) at this repo for auto-updates. Pull requests: Actions → the run →
 *Artifacts*.
 
 The version lives in `version.properties` and is bumped with every commit (versionCode +1, versionName patch +1).
 
-All builds are signed with the same debug key (`debug.keystore`, committed on purpose), so a new build installs as an
-update over the old one.
+Release APKs are signed with a key kept in the repo secrets `KEYSTORE_BASE64` (the keystore, base64 encoded),
+`KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`. Without them CI falls back to the committed `debug.keystore`, which
+anyone can sign with since the repo is public. Moving from a debug-signed install to a release-signed one needs one
+uninstall and reinstall.
+
+Room schemas are exported to `app/schemas` and committed. CI fails when they are out of date and prints the diff.
 
 ## Phone setup (one time)
 

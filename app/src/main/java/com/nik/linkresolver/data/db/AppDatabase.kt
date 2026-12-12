@@ -245,7 +245,7 @@ data class QueueCounts(val queued: Int?, val running: Int?, val done: Int?, val 
         BotStartEntity::class,
     ],
     version = 3,
-    exportSchema = false,
+    exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun resolves(): ResolveDao
